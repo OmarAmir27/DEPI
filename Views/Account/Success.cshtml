@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Success";
+}
+
+<main class="auth-section">
+    <section class="success-container">
+        <div class="success-box">
+            <img src="https://cdn-icons-png.flaticon.com/512/845/845646.png" alt="Success" class="success-icon" />
+
+            <h2 class="success-title">✅ Success</h2>
+
+            <p class="success-message">
+                @(ViewBag.Message ?? "Your operation was completed successfully.")
+            </p>
+
+            <p class="redirect-text">
+                Redirecting to login in <span id="count" class="count">5</span> seconds...
+            </p>
+        </div>
+    </section>
+</main>
+
+@section Scripts {
+    <script>
+        let seconds = 5;
+        const count = document.getElementById("count");
+
+        const timer = setInterval(function () {
+            count.textContent = seconds;
+            seconds--;
+
+            if (seconds <= 0) {
+                clearInterval(timer);
+                window.location.href = '/Account/Login';
+            }
+        }, 1000);
+    </script>
+}

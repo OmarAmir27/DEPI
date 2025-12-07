@@ -1,0 +1,243 @@
+﻿@using Ecommerce_Project.Services
+@using Ecommerce_Project.View_Models
+@model ProductInfoViewModel
+
+<main style="padding-block: 12rem;">
+    <div class="container">
+
+
+        <div class="product-detail">
+            <div class="image-gallery">
+                <div class="main-image-container">
+                    <div class="image-badges">
+                        @if (Model.Offer != null)
+                        {
+                            <span class="badge badge-discount">–@Model.Offer%</span>
+                        }
+                        @if (Model.InStock)
+                        {
+
+                            <span class="badge badge-stock"> In Stock</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-stock"> Out Of Stock</span>
+
+                        }
+
+                    </div>
+                    <img src="@Model.ProductImages[0]" alt="Product" class="main-image" id="mainImage">
+
+                </div>
+                <div class="image-thumbnails">
+                    @for (int i = 0; i < Model.ProductImages.Count; i++)
+                    {
+                        var img = Model.ProductImages[i];
+                        <div class="thumbnail @(i == 0 ? "active" : "")" onclick="changeImage(@i)">
+                            <img src="@img" alt="View @(i + 1)">
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="product-info">
+                <div class="product-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-tag"></i>
+                        <span>SKU: GPU-4090-001</span>
+                    </div>
+                    <div class="meta-item rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span>4.8 (342 reviews)</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-truck"></i>
+                        <span>Free Shipping</span>
+                    </div>
+                </div>
+                <h2 class="product-title">@Model.ProductName</h2>
+
+                <div class="price-section">
+                    <div class="price-wrapper">
+                        <span class="current-price">$@Model.CurrentPrice</span>
+                        @if (Model.OldPrice != null)
+                        {
+
+                            <span class="original-price">$@Model.OldPrice</span>
+                            <span class="savings">Save $@(Model.OldPrice - Model.CurrentPrice)</span>
+                        }
+                    </div>
+                    <p class="price-note"><i class="fas fa-info-circle"></i> Price includes tax. Free 2-day shipping on orders over $50</p>
+                </div>
+
+                <p class="product-description">
+                    @Model.ProductDescription
+                </p>
+
+                <div class="action-section">
+                    <div class="quantity-selector">
+                        <span class="quantity-label">Quantity:</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="changeQuantity(-1)">−</button>
+                            <input type="number" class="quantity-input" value="1" min="1" id="quantityInput" readonly>
+                            <button class="quantity-btn" onclick="changeQuantity(1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="addToCart(@Model.ProductId, this)">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+
+
+
+                        <button class="btn btn-secondary @(Model.IsFavorite ? "active" : "")"
+                                onclick="toggleFavorite(this, event)"
+                                data-id="@Model.ProductId"
+                                style="border-color:@(Model.IsFavorite ? "#ef4444" : ""); color:@(Model.IsFavorite ? "#ef4444" : "");">
+                            <i class="@(Model.IsFavorite ? "fas" : "far") fa-heart"></i>
+                        </button>
+
+
+                    </div>
+                </div>
+
+                <div class="features-section">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <span class="feature-text">2 Year Warranty</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-undo"></i>
+                        </div>
+                        <span class="feature-text">30-Day Returns</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <span class="feature-text">Authentic Product</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <span class="feature-text">24/7 Support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="related-section">
+            <h2 class="related-title">You May Also Like</h2>
+
+            <div class="carousel-container">
+                <button class="carousel-nav prev" onclick="carousels.featured.move(-1)">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+
+                <div class="carousel-track" id="featuredCarouselTrack">
+
+                    @foreach (var product in Model.RelatedProducts)
+                    {
+                        <div class="product-card" data-card-id="@product.ProductId">
+                            <div class="product-image-wrapper">
+
+                                @if (product.Offer != null)
+                                {
+                                    <span class="discount-badge">-@product.Offer%</span>
+                                }
+
+                                @if (!string.IsNullOrEmpty(product.Tag))
+                                {
+                                    <span class="sales-label">@product.Tag</span>
+                                }
+                                <a asp-action="Details" asp-controller="Product" asp-route-id="@product.ProductId">
+
+                                    <div class="product-images-slider">
+
+                                        @foreach (var image in product.ProductImages)
+
+                                        {
+                                            <img src="@Url.Content(image)" alt="Premium Headphones" class="product-image">
+
+                                        }
+
+                                    </div>
+                                </a>
+                                <div class="image-dots">
+                                    @for (int i = 0; i < product.ProductImages.Count; i++)
+                                    {
+                                        <span class="image-dot @(i == 0 ? "active" : "")"></span>
+                                    }
+                                </div>
+
+                                <button class="favorite-btn @(product.IsFavorite ? "active" : "")"
+                                        onclick="toggleFavorite(this, event)"
+                                        data-id="@product.ProductId"
+                                        style="border-color:@(product.IsFavorite ? "#ef4444" : ""); color:@(product.IsFavorite ? "#ef4444" : "");">
+                                    <svg viewBox="0 0 24 24">
+                                        <path fill="@(product.IsFavorite ? "red" : "none")" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                    </svg>
+                                </button>
+
+
+                            </div>
+
+                            <div class="product-info">
+                                <h3 class="product-title">@product.ProductName</h3>
+                                <div class="price-container">
+                                    @if (@product.OldPrice != null)
+                                    {
+                                        <span class="old-price">$@product.OldPrice.PriceFormat()</span>
+                                    }
+
+                                    <span class="new-price">$@product.CurrentPrice.PriceFormat()</span>
+                                </div>
+                                <a asp-action="Details" asp-controller="Product" asp-route-id="@product.ProductId " class="add-to-cart-btn">View Product</a>
+                            </div>
+                        </div>
+                    }
+
+
+
+                </div>
+
+                <button class="carousel-nav next" onclick="carousels.featured.move(1)">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        const images = @Html.Raw(Json.Serialize(Model.ProductImages));
+    </script>
+    <script src="~/js/cursor.js"></script>
+    <script src="~/js/details.js"></script>
+    <script src="~/js/favIcon.js"></script>
+
+}
+
+
+

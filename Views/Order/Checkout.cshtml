@@ -1,0 +1,148 @@
+﻿
+@using Ecommerce_Project.Services
+@using Ecommerce_Project.View_Models
+@model CheckoutViewModel
+
+
+<section class="checkout-section">
+    <div class="container">
+
+        <div id="checkoutFormContainer">
+            <h1 class="section-title">Checkout</h1>
+            <p class="section-subtitle">Enter your details to complete your order</p>
+
+            <div class="checkout-content">
+
+                <!-- FORM -->
+                <div class="checkout-form">
+                    <form asp-action="PlaceOrder" asp-controller="Order" method="post">
+
+                        <!-- SHIPPING -->
+                        <div class="form-section">
+                            <h2><i class="fas fa-shipping-fast"></i> Shipping Address</h2>
+
+                            <div class="form-group full-width">
+                                <label>Select Address</label>
+                                <select id="address-select" name="SelectedAddressId" class="form-control">
+                                    <option value="0">Add New Address</option>
+
+                                    @foreach (var address in Model.SavedAddresses)
+                                    {
+                                        <option value="@address.AddressId">
+                                            @address.Title - @address.City
+                                        </option>
+                                    }
+                                </select>
+                            </div>
+
+                            <!-- New Address Fields -->
+                            <div id="new-address-fields" class="form-grid" style="display:none">
+                                <div class="form-group full-width">
+                                    <label>Street Address *</label>
+                                    <input asp-for="NewAddress.DetailedAddress" class="form-control" />
+                                </div>
+                                <div class="form-group">
+                                    <label>City *</label>
+                                    <input asp-for="NewAddress.City" class="form-control" />
+                                </div>
+                                <div class="form-group">
+                                    <label>Country *</label>
+                                    <input asp-for="NewAddress.Country" class="form-control" />
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone *</label>
+                                    <input asp-for="NewAddress.PhoneNumber" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PAYMENT -->
+                        <div class="form-section">
+                            <h2><i class="fab fa-paypal"></i> Payment Method</h2>
+
+                            <div class="payment-methods">
+                                <div class="payment-method">
+                                    <input type="radio" checked value="paypal" name="PaymentMethod" id="paypal" />
+                                    <label for="paypal">
+                                        <i class="fab fa-paypal"></i>
+                                        PayPal (Only Option)
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- ORDER SUMMARY -->
+                <div class="order-summary">
+                    <h2>Order Summary</h2>
+
+                    <div id="orderItems">
+                        @foreach (var item in Model.Items)
+                        {
+                            <div class="order-item">
+                                <div class="order-item-image">
+                                    <img src="@item.Image" alt="@item.ProductName">
+                                </div>
+                                <div class="order-item-details">
+                                    <div class="order-item-name">@item.ProductName</div>
+                                    <div class="order-item-quantity">Qty: @item.Quantity</div>
+                                </div>
+                                <div class="order-item-price">
+                                    $@item.TotalPrice.PriceFormat()
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>$@Model.Subtotal</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span>Free</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (10%)</span>
+                        <span>$@Model.Tax</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <span>$@Model.Total</span>
+                    </div>
+
+                    <button type="submit" form="orderForm" class="place-order-btn">
+                        <i class="fas fa-lock"></i> Place Order
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SUCCESS -->
+        <div class="success-message" id="successMessage" style="display:none">
+            <i class="fas fa-check-circle"></i>
+            <h2>Order Placed Successfully!</h2>
+            <p>Thank you for your purchase.</p>
+            <p class="order-number">Order #<span id="orderNumber"></span></p>
+            <a href="/" class="place-order-btn">Continue Shopping</a>
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+
+    <!-- jQuery أول حاجة -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <!-- بعد كده Validation -->
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/js/order.js"></script>
+
+}

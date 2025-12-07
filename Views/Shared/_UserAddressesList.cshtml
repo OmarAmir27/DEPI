@@ -1,0 +1,48 @@
+﻿@using Ecommerce_Project.View_Models
+@model List<AddressViewModel>
+
+@foreach (var addr in Model)
+{
+    <div class="card card-padding address-card">
+
+        <input type="hidden" id="addressId" value="@addr.AddressId" />
+
+
+        @* @if (addr.IsDefault)
+        {
+            <div class="address-badge"><i class="fas fa-check"></i> Default</div>
+        } *@
+
+        <p>
+            <h3>@addr.Title</h3>
+            @addr.City <br />
+            @addr.DetailedAddress <br />
+            @addr.PhoneNumber
+        </p>
+
+        <div class="address-actions">
+
+            @* @if (!addr.IsDefault)
+            {
+                <button class="btn btn-success btn-sm" onclick="setDefaultAddress(@addr.AddressId)">
+                    <i class="fas fa-check"></i> Set Default
+                </button>
+            } *@
+
+            <button class="btn btn-outline btn-sm" onclick="openAddressModal(@addr.AddressId)">
+                <i class="fas fa-edit"></i> Edit
+            </button>
+
+            <button class="btn btn-danger btn-sm" onclick="deleteAddress(@addr.AddressId)">
+                <i class="fas fa-trash"></i> Delete
+            </button>
+
+        </div>
+
+    </div>
+}
+
+<div class="card card-padding add-new-card" onclick="openAddressModal()">
+    <i class="fas fa-plus"></i>
+    <h4>Add New Address</h4>
+</div>

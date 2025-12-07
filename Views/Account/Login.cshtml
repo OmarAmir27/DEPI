@@ -1,0 +1,49 @@
+﻿@using Ecommerce_Project.View_Models
+@model LoginViewModel
+
+@{
+    ViewData["Title"] = "TechStore - Log In";
+}
+
+<main>
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-card">
+                <h1 class="auth-title">Log In to Your Account</h1>
+                <p class="auth-subtitle">Access your TechStore account to continue shopping.</p>
+                <form asp-action="SaveLogin" asp-controller="Account" method="post" class="auth-form">
+
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger">
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" placeholder="Enter your email" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" class="form-control" placeholder="Enter your password" type="password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+
+                    <div class="form-options">
+                        <a asp-action="ForgetPassword" asp-controller="Account" class="forgot-password">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="auth-submit">Log In</button>
+                    <p class="auth-link">Don't have an account? <a asp-action="Register">Sign Up</a></p>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+}

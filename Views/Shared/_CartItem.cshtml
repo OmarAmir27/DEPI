@@ -1,0 +1,33 @@
+﻿@using Ecommerce_Project.View_Models
+@model CartItemViewModel
+
+<div class="cart-item" data-id="@Model.ProductId">
+    <div class="cart-item-image">
+        <img src="@Model.Image" alt="@Model.ProductName">
+    </div>
+
+    <div class="cart-item-details">
+        <h3>@Model.ProductName</h3>
+        <p class="cart-item-price">$@Model.CurrentPrice.ToString("F2")</p>
+    </div>
+
+    <div class="cart-item-quantity">
+        <button class="quantity-btn" onclick="updateQuantity(@Model.ProductId, -1, this)">
+            <i class="fas fa-minus"></i>
+        </button>
+
+        <input type="number" class="quantity-input" id="qty-@Model.ProductId" value="@Model.Quantity" min="1" readonly />
+
+        <button class="quantity-btn" onclick="updateQuantity(@Model.ProductId, 1, this)">
+            <i class="fas fa-plus"></i>
+        </button>
+    </div>
+
+    <div class="cart-item-total">
+        <p>$<span id="total-@Model.ProductId">@Model.TotalPrice.ToString("F2")</span></p>
+    </div>
+
+    <button class="cart-item-remove" onclick="removeFromCart(@Model.ProductId, this)">
+        <i class="fas fa-trash"></i>
+    </button>
+</div>

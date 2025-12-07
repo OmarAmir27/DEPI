@@ -1,0 +1,30 @@
+# ASP.NET Core build files
+bin/
+obj/
+
+# User-specific files
+*.user
+*.rsuser
+*.suo
+
+# Logs
+*.log
+
+# IIS publish files
+# wwwroot/
+
+# Sensitive configuration
+appsettings.json
+appsettings.*.json
+
+# dotenv or secret files
+*.env
+*.secret.json
+
+# Rider / VSCode / Visual Studio
+.vscode/
+.idea/
+.vs/
+
+# Publish output
+publish/

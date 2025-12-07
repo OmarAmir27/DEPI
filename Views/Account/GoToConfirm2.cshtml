@@ -1,0 +1,33 @@
+﻿@using Ecommerce_Project.Models
+@model string
+
+@{
+    ViewData["Title"] = "Reset Password Confirmation Required";
+}
+
+<section class="auth-section">
+    <div class="card-confirm">
+        <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png" alt="Confirm Email" />
+
+        <h2><i class="fas fa-envelope-open-text"></i> Confirm Your Email</h2>
+
+        <p>
+            We received a request to reset your password. Please check your inbox (and spam folder) to confirm your email before resetting your password.
+        </p>
+
+        <div class="resend">
+            Didn’t get the email?
+            <a href="@Url.Action("ResendResetPasswordConfirmation", "Account", new { email = Model })">
+                Resend confirmation link
+            </a>
+        </div>
+
+        <a href="@Url.Action("Index", "Home")" class="btn btn-primary">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+}

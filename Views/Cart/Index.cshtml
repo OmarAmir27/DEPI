@@ -1,0 +1,61 @@
+﻿@using Ecommerce_Project.View_Models
+@model CartViewModel
+
+
+<section class="cart-section">
+    <div class="container">
+        <h1 class="section-title">Your Shopping Cart</h1>
+        <p class="section-subtitle">Review your items and proceed to checkout.</p>
+
+        <div class="cart-content">
+            <div class="cart-items" id="cartItems">
+                @if (Model.CartItems == null || !Model.CartItems.Any())
+                {
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Your cart is empty</h3>
+                        <p>Add some items to get started!</p>
+                        <a href="@Url.Action("Index", "Home")" class="checkout-btn" style="max-width:200px;margin:0 auto;">Start Shopping</a>
+                    </div>
+                }
+                else
+                {
+                    @* Render partial for each item *@
+                    @foreach (var item in Model.CartItems)
+                    {
+                        @Html.Partial("_CartItem", item)
+                    }
+                }
+            </div>
+
+            <div class="cart-summary">
+                <h2>Cart Summary</h2>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">$@Model.SubTotal.ToString("F2")</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span id="shipping">Free</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <span id="total">$@Model.SubTotal.ToString("F2")</span>
+                </div>
+                <button class="checkout-btn" onclick="window.location.href='@Url.Action("Checkout", "Order")'">Proceed to Checkout</button>
+                <a href="@Url.Action("Index", "Home")" class="continue-shopping">Continue Shopping</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // expose initial cart items and subtotal to JS for client-side updates
+        var CART_INITIAL = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model));
+
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="~/js/cart.js"></script>
+}

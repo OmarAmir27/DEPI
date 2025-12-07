@@ -1,0 +1,195 @@
+﻿@using Ecommerce_Project.View_Models
+@using Ecommerce_Project.Services
+@model HomeViewModel
+
+
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Build Your Dream PC Today</h1>
+            <p>Discover top-tier PCs, laptops, and accessories at unbeatable prices.</p>
+            <a asp-action="GetAll" asp-controller="Product" class="hero-cta">Shop Now</a>
+        </div>
+    </div>
+</section>
+
+
+<section class="carousel-section featured-products">
+    <div class="section-header">
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-subtitle">Explore our top picks for gamers and professionals.</p>
+    </div>
+
+    <div class="carousel-container">
+        <button class="carousel-nav prev" onclick="carousels.featured.move(-1)">
+            <svg viewBox="0 0 24 24">
+                <path d="M15 18l-6-6 6-6" />
+            </svg>
+        </button>
+
+        <div class="carousel-track" id="featuredCarouselTrack">
+
+            @foreach(var item in Model.FeaturedProducts)
+            {
+                <div class="product-card" data-card-id="@item.ProductId">
+                    <div class="product-image-wrapper">
+                        <span class="sales-label">@item.Tag</span>
+
+                        <a asp-action="Details" asp-controller="Product" asp-route-id="@item.ProductId">
+
+                        <div class="product-images-slider">
+
+                           @foreach(var image  in item.ProductImages)
+
+                                {
+                                    <img src="@Url.Content(image)" alt="Premium Headphones" class="product-image">
+
+                             }
+
+                        </div>
+                        </a>
+
+                        <div class="image-dots">
+                            <span class="image-dot active"></span>
+                            <span class="image-dot"></span>
+                            <span class="image-dot"></span>
+                        </div>
+                        <button class="favorite-btn @(item.IsFavorite ? "active" : "")"
+                                onclick="toggleFavorite(this, event)"
+                                data-id="@item.ProductId"
+                                style="border-color:@(item.IsFavorite ? "#ef4444" : ""); color:@(item.IsFavorite ? "#ef4444" : "");">
+                            <svg viewBox="0 0 24 24">
+                                <path fill="@(item.IsFavorite ? "red" : "none")" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">@item.ProductName</h3>
+                        <div class="price-container">
+                            <span class="old-price">$@item.OldPrice.PriceFormat()</span>
+                            <span class="new-price">$@item.CurrentPrice.PriceFormat()</span>
+                        </div>
+                        @* <a href="Pages/product-detail.html" class="add-to-cart-btn" onclick="addToCart(event)">View Product</a> *@
+                        <a asp-action="Details" asp-controller="Product" asp-route-id="@item.ProductId" class="add-to-cart-btn">
+                            View Product
+                                               </a>
+                    </div>
+                </div>
+            }
+
+
+
+        </div>
+
+        <button class="carousel-nav next" onclick="carousels.featured.move(1)">
+            <svg viewBox="0 0 24 24">
+                <path d="M9 18l6-6-6-6" />
+            </svg>
+        </button>
+    </div>
+    <div class="carousel-indicators" id="featuredIndicators"></div>
+</section>
+
+
+<section class="carousel-section special-offers">
+    <div class="section-header">
+        <h2 class="section-title">Exclusive Special Offers</h2>
+        <p class="section-subtitle">Don't miss our time-limited discounts on best-selling tech.</p>
+    </div>
+
+    <div class="carousel-container">
+        <button class="carousel-nav prev" onclick="carousels.offers.move(-1)">
+            <svg viewBox="0 0 24 24">
+                <path d="M15 18l-6-6 6-6" />
+            </svg>
+        </button>
+
+       <div class="carousel-track" id="offersCarouselTrack">
+
+            @foreach(var item in Model.ExclusiveProducts)
+            {
+                <div class="product-card" data-card-id="@item.ProductId" >
+                    <div class="product-image-wrapper">
+                        <span class="discount-badge">–@item.Offer%</span>
+                        <span class="sales-label">@item.Tag</span>
+
+                        <a asp-action="Details" asp-controller="Product" asp-route-id="@item.ProductId">
+
+                            <div class="product-images-slider">
+
+                                @foreach (var image in item.ProductImages)
+
+                                {
+                                    <img src="@Url.Content(image)" alt="Premium Headphones" class="product-image">
+
+                                }
+
+                            </div>
+                        </a>
+                        <div class="image-dots">
+                            <span class="image-dot active"></span>
+                            <span class="image-dot"></span>
+                            <span class="image-dot"></span>
+                        </div>
+                        <button class="favorite-btn @(item.IsFavorite ? "active" : "")"
+                                onclick="toggleFavorite(this, event)"
+                                data-id="@item.ProductId"
+                                style="border-color:@(item.IsFavorite ? "#ef4444" : ""); color:@(item.IsFavorite ? "#ef4444" : "");">
+                            <svg viewBox="0 0 24 24">
+                                <path fill="@(item.IsFavorite ? "red" : "none")" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">@item.ProductName</h3>
+                        <div class="price-container">
+                            <span class="old-price">$@item.OldPrice.PriceFormat()</span>
+                            <span class="new-price">$@item.CurrentPrice.PriceFormat()</span>
+                        </div>
+                        @* <button class="add-to-cart-btn" onclick="addToCart(event)">Add to Cart</button> *@
+                        <a asp-action="Details" asp-controller="Product" asp-route-id="@item.ProductId" class="add-to-cart-btn">
+                            View Product
+                        </a>
+                    </div>
+                </div>
+            }
+      
+        
+        
+        </div>
+
+
+        <button class="carousel-nav next" onclick="carousels.offers.move(1)">
+            <svg viewBox="0 0 24 24">
+                <path d="M9 18l6-6-6-6" />
+            </svg>
+        </button>
+    </div>
+    <div class="carousel-indicators" id="offersIndicators"></div>
+</section>
+
+<section class="testimonials-section">
+    <div class="container">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <p class="section-subtitle">Hear from our satisfied shoppers.</p>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p>"TechStore has the best selection of PC components! My new build runs like a dream."</p>
+                <p class="testimonial-author">– Alex R.</p>
+            </div>
+            <div class="testimonial-card">
+                <p>"Fast shipping and great customer service. I’ll definitely shop here again!"</p>
+                <p class="testimonial-author">– Maria S.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script src="~/js/cursor.js"></script>
+<script src="~/js/favIcon.js"></script>
+}
+

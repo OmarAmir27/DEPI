@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Password Reset Successful";
+}
+
+<main>
+    <section class="auth-section" style="min-height:70vh; display:flex; justify-content:center; align-items:center;">
+        <div class="success-box p-4 text-center" 
+             style="background-color:#25374E; border-radius:15px; max-width:450px; width:100%; 
+                    box-shadow:0 8px 20px rgba(0,0,0,0.4); color:#fff;">
+
+            <img src="https://cdn-icons-png.flaticon.com/512/845/845646.png"
+                 alt="Success"
+                 style="width:80px; margin-bottom:20px;" />
+
+            
+            <h2 style="font-weight:700; margin-bottom:15px; color:#00ff7f;">✅ Password Reset Successful</h2>
+
+            <p style="color:#ccc;">Your password has been reset successfully. You can now log in with your new password.</p>
+
+            <p class="redirect-text mt-3" style="color:#ccc;">
+                Redirecting to login in <span id="count" class="count">3</span> seconds...
+            </p>
+        </div>
+    </section>
+</main>
+
+@section Scripts {
+    <script>
+        let seconds = 3;
+        const count = document.getElementById("count");
+
+        const timer = setInterval(function () {
+            count.textContent = seconds;
+            seconds--;
+
+            if (seconds <= 0) {
+                clearInterval(timer);
+                window.location.href = '/Account/Login';
+            }
+        }, 1000);
+    </script>
+}

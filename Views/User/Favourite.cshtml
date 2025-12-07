@@ -1,0 +1,85 @@
+﻿@using Ecommerce_Project.View_Models
+@model FavViewModel
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">Your Favorites</h1>
+        <p class="page-subtitle">Save the products you love and come back to them anytime</p>
+    </div>
+</section>
+
+<section class="favorites-section">
+    <div class="container">
+
+        <div class="section-header">
+            <div class="favorites-count">
+                You have <strong id="favoritesCountText">@Model.FavoriteProducts.Count</strong> favorite items
+            </div>
+            @if(Model.FavoriteProducts.Count>0)
+            {
+            <button class="clear-all-btn" id="clearFavoritesBtn" onclick="clearAll()">
+                <i class="fas fa-trash-alt"></i> Clear All
+            </button>                
+            }
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            @foreach (var item in Model.FavoriteProducts)
+            {
+                <div class="product-card" data-id="@item.ProductId">
+                    <div class="product-image-wrapper">
+                        <img src="@item.ProductImages[0]" class="product-image" />
+
+                        <button class="remove-favorite-btn"
+                                onclick="removeFromFavorite(@item.ProductId, this)">
+                            <i class="fas fa-times"></i>
+                        </button>
+
+
+                        <span class="stock-badge">@item.Tag</span>
+                    </div>
+
+                    <div class="product-info">
+                        <h3 class="product-title">@item.ProductName</h3>
+
+                        <div class="price-container">
+                            <span class="product-price">$@item.CurrentPrice</span>
+                            <span class="old-price">$@item.OldPrice</span>
+                        </div>
+
+                        <div class="product-actions">
+                            <a href="/Product/Details/@item.ProductId" class="view-btn">
+                                <i class="fas fa-eye"></i> View
+                            </a>
+
+
+                            <button class="add-cart-btn" onclick="addToCart(@item.ProductId, this)">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="empty-state" id="emptyState" style="display:@(Model.FavoriteProducts.Any() ? "none" : "block")">
+            <div class="empty-icon">
+                <i class="fas fa-heart-broken"></i>
+            </div>
+            <h2>No Favorites Yet</h2>
+            <p>Start exploring our products and add your favorites here!</p>
+            <a asp-action="GetAll" asp-controller="Product" class="shop-btn">
+                <i class="fas fa-shopping-bag"></i> Start Shopping
+            </a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+ 
+    <script src="~/js/favourites.js"></script>
+    <script src="~/js/details.js"></script>
+    @* <script  src="~/js/favIcon.js"></script> *@
+}

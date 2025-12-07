@@ -1,0 +1,254 @@
+﻿@using Ecommerce_Project.View_Models
+@model ManageUserViewModel
+@{
+    ViewData["Title"] = "My Account";
+}
+
+
+
+<section class="account-page">
+    <div class="account-container">
+        <!-- Sidebar -->
+        <aside class="account-sidebar">
+            <div class="sidebar-header">
+                <div class="avatar-placeholder" style="overflow: hidden;">
+                    <img src="@ViewBag.url"
+                         style="width: 100%; height: 100%; object-fit: cover; object-position:center;"
+                         alt="user photo">
+                </div>
+                <div>
+                    <h3 class="user-name">@Model.AccountViewModel.FullName</h3>
+                    <p class="user-email">@Model.AccountViewModel.Email</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-section="profile">
+                    <i class="fas fa-user"></i> My Profile
+                </a>
+                <a href="#" class="menu-item" data-section="orders">
+                    <i class="fas fa-shopping-bag"></i> Orders
+                    <span class="badge">@Model??.OrdersCount</span>
+                </a>
+                <a href="#" class="menu-item" data-section="wishlist">
+                    <i class="fas fa-heart"></i> Wishlist
+                    <span class="badge">@Model?.FavViewModel.FavoriteProducts.Count()</span>
+                </a>
+                <a href="#" class="menu-item" data-section="addresses">
+                    <i class="fas fa-map-marker-alt"></i> Addresses
+                </a>
+
+                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                    <button type="submit" class="menu-item signout">
+                        <i class="fas fa-sign-out-alt"></i> Sign Out
+                    </button>
+                </form>
+
+
+
+
+            </nav>
+        </aside>
+
+        <section id="profile" class="account-content active">
+            <div class="content-header">
+                <h1>My Profile</h1>
+                <p>Manage your personal information</p>
+            </div>
+
+                <h2>Personal Information</h2>
+
+                <div class="profile-card">
+                    <div class="profile-card-header">Account Details</div>
+                    <div class="profile-card-body">
+
+
+                    <form id="editProfileForm" asp-action="Edit" asp-controller="User" asp-route-id="@Model?.UserId" method="post">
+                        <div class="form-grid">
+
+                            <input asp-for="UserId" hidden value="@Model.UserId" />
+
+                            <div class="input-group">
+                                <label asp-for="AccountViewModel.FullName"></label>
+                                <input asp-for="AccountViewModel.FullName" class="form-control input-readonly" readonly />
+                                <span asp-validation-for="AccountViewModel.FullName" class="text-danger"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <label asp-for="AccountViewModel.Email"></label>
+                                <input asp-for="AccountViewModel.Email" class="form-control input-readonly" readonly />
+                                <small class="input-hint success">✓ Verified</small>
+                            </div>
+
+                            <div class="input-group">
+                                <label asp-for="AccountViewModel.PhoneNumber"></label>
+                                <input asp-for="AccountViewModel.PhoneNumber" class="form-control input-readonly" readonly />
+                                <span asp-validation-for="AccountViewModel.PhoneNumber" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button id="saveBtn" type="submit" class="btn-primary" style="display:none;">Save Changes</button>
+                            <button id="cancelBtn" type="button" class="btn-secondary" onclick="cancelEditing()" style="display:none;">Cancel</button>
+                        </div>
+                    </form>
+
+                        <button id="editBtn" type="button" class="btn-primary" onclick="enableEditing()">Edit Profile</button>
+                    </div>
+                </div>
+        </section>
+
+
+            <!-- Orders Section -->
+            <section id="orders" class="account-content">
+                <div class="content-header">
+                    <h1>My Orders</h1>
+                    <p>Track, review, and manage all your purchases</p>
+                </div>
+
+                <div class="order-stats">
+                    <div class="stat-card delivered">
+                        <i class="fas fa-truck"></i>
+                        <h3>0</h3>
+                        <p>This month</p>
+                    </div>
+                    <div class="stat-card processing">
+                        <i class="fas fa-box-open"></i>
+                        <h3>0</h3>
+                        <p>On the way</p>
+                    </div>
+                    <div class="stat-card total">
+                        <i class="fas fa-history"></i>
+                        <h3>0</h3>
+                        <p>All time</p>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Recent Orders</h2>
+                    @* @foreach (var order in Model.RecentOrders)
+                    {
+                        <div class="order-item">
+                            <div class="order-header">
+                                <div>
+                                    <strong>Order #@order.OrderNumber</strong>
+                                    <span> • @order.Date.ToString("dd MMM yyyy")</span>
+                                </div>
+                                <span class="status-@order.Status.ToLower()">@order.Status</span>
+                            </div>
+                            <div class="order-body">
+                                <img src="@order.ProductImageUrl" alt="@order.ProductName" />
+                                <div class="order-info">
+                                    <h4>@order.ProductName</h4>
+                                    <p>Qty: @order.Quantity • @order.Variant</p>
+                                </div>
+                                <div class="order-price">
+                                    <strong>EGP @order.TotalPrice</strong>
+                                    <button class="btn-primary">Track Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    } *@
+                    <div class="view-all-orders">
+                        <button class="btn-primary">View All Orders (@Model??.TotalOrders)</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Wishlist Section -->
+            <section id="wishlist" class="account-content">
+                <div class="content-header">
+                    <h1>My Wishlist</h1>
+                    <p>Your saved items • <strong>@Model?.FavViewModel.FavoriteProducts.Count() products</strong></p>
+                </div>
+
+                 <div class="wishlist-grid">
+                    @foreach (var item in Model.FavViewModel.FavoriteProducts)
+                    {
+                        <div class="wishlist-item">
+                            <div class="wishlist-img-wrapper">
+                                <img src="@item.ProductImages[0]" alt="@item.ProductName" />
+                                <button class="remove-wishlist">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                                @* @if (item.s)
+                                {
+                                    <span class="badge-instock">In Stock</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-outstock">Out of Stock</span>
+                                } *@
+                            </div>
+                            <div class="wishlist-content">
+                                <h3>@item.ProductName</h3>
+                                <p>@item.</p>
+                                <div class="wishlist-actions">
+                                    <strong class="price">EGP @item.CurrentPrice</strong>
+                                    <button class="btn-primary">
+                                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                                    </button>
+                                </div>
+                                @* @if (!item.InStock)
+                                {
+                                    <a href="#" class="notify-link">Notify me when available</a>
+                                } *@
+                            </div>
+                        </div>
+                    }
+                </div> 
+            </section>
+
+            <!-- Addresses Section -->
+        <section id="addresses" class="account-content">
+            <div class="content-header">
+                <div>
+                    <h1>Saved Addresses</h1>
+                    <p>Manage your delivery locations</p>
+                </div>
+                <button class="btn btn-primary" onclick="openAddressModal()">
+                    <i class="fas fa-plus"></i> Add New Address
+                </button>
+            </div>
+
+            <div id="addressAlert"></div>
+            <div id="addressesGrid" class="grid-2">
+                <partial name="_UserAddressesList" model="@Model.Addresses" />
+            </div>
+        </section>
+</section>
+        </div>
+</section>
+            <div id="addressModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="modalTitle">Add New Address</h2>
+                        <button class="modal-close" onclick="closeAddressModal()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <partial name="_AddAddressForm" model="new Ecommerce_Project.View_Models.AddressViewModel()" />
+                </div>
+            </div>
+
+<!-- Addresses Section -->
+
+
+<!-- Address Modal -->
+
+@section Scripts {
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+
+    <!-- jQuery أول حاجة -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <!-- بعد كده Validation -->
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+    <script src="~/js/main.js"></script>
+    <script src="~/js/account.js"></script>
+
+}
